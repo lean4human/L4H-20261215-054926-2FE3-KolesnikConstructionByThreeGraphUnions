@@ -1,0 +1,75 @@
+{
+  "clauses": [
+    {
+      "excerpt": "As observed by Kolesnik [22], every such graph can be built from single edges\nby repeatedly taking the union of three graphs. At each step, each pair of the three\ngraphs meets in exactly one vertex, and the three intersection vertices are distinct.",
+      "id": "triple-build",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 3 ≤ n → ∀ G : SimpleGraph (Fin n), minimalSat 4 G →\n    TripleBuild Set.univ G.edgeSet",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-b6c26e39454e0bff3b3fcdbf15957f9d41b3353a",
+  "reading": {
+    "en": {
+      "contribution": "Every such graph can be built from single edges by repeatedly taking the union of three graphs, each pair meeting at exactly one vertex and the three meeting vertices being distinct.",
+      "credit": "Dubin and Peled attribute this construction to Brett Kolesnik, reference 22.",
+      "motivation": "This gives an explicit recursive description in the first case beyond triangles.",
+      "statement": "Every such graph can be built from single edges by repeatedly taking the union of three graphs, each pair meeting at exactly one vertex and the three meeting vertices being distinct.",
+      "title": "Kolesnik construction by three graph unions"
+    },
+    "zh": {
+      "contribution": "每张这样的图都能从单边图出发反复合并三张图得到。每次合并时每两张图恰交于一点，且三个交点互不相同。",
+      "credit": "Dubin 和 Peled 将这一构造归于参考文献二十二的 Brett Kolesnik。",
+      "motivation": "这一递归构造描述了三角形之后的首个情形。",
+      "statement": "每张这样的图都能从单边图出发反复合并三张图得到。每次合并时每两张图恰交于一点，且三个交点互不相同。",
+      "title": "科列斯尼克的三图合并构造"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-054926-2FE3-KolesnikConstructionByThreeGraphUnions",
+  "review_scope": {
+    "boundary_cases": "At three vertices the triangle is a union of its three single edges.",
+    "correspondence": {
+      "conclusion": "Every such graph can be built from single edges by repeatedly taking the union of three graphs, each pair meeting at exactly one vertex and the three meeting vertices being distinct.",
+      "correspondence": "The binary separator theorem does not give this three piece construction. The inductive relation builds the actual edge set and vertex set simultaneously.",
+      "definitions": "Let $G$ be a simple graph on $n\\ge3$ vertices with $2n-3$ edges. Suppose all missing edges can be added one at a time, each completing a new four vertex clique.",
+      "hypotheses": "Let $G$ be a simple graph on $n\\ge3$ vertices with $2n-3$ edges. Suppose all missing edges can be added one at a time, each completing a new four vertex clique.",
+      "reviewer": "site-review-47HiD7pnVsbqyq2X9EomkMJlx0J9LvkmGZ3TGWMNWic",
+      "scope": "p. 2, Kolesnik construction by three graph unions",
+      "source_statement": "As observed by Kolesnik [22], every such graph can be built from single edges\nby repeatedly taking the union of three graphs. At each step, each pair of the three\ngraphs meets in exactly one vertex, and the three intersection vertices are distinct."
+    },
+    "dependencies": "SimpleGraph and reflexive transitive closure of single edge additions.",
+    "domains": "Simple graphs on Fin n with unordered edge sets.",
+    "nonvacuity": "A triangle on three vertices meets the hypotheses.",
+    "preparer": "site-publication-b6c26e39454e0bff3b3fcdbf15957f9d41b3353a",
+    "reviewer": "site-review-47HiD7pnVsbqyq2X9EomkMJlx0J9LvkmGZ3TGWMNWic",
+    "source_sha256": "1c80612bdef036b899833d44d007ca40789b013d610208bda1a1d043e43292f8",
+    "target_digest": "a6f0d366d556f74da690014b05f9f2269ffd0bd3822cd33eeb9167bfe325b2bb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Brett Kolesnik"
+    ],
+    "locator": "p. 2, Kolesnik construction by three graph unions",
+    "path": "README.md",
+    "prior_credit": "Dubin and Peled attribute this construction to Brett Kolesnik, reference 22.",
+    "revision": "b6c26e39454e0bff3b3fcdbf15957f9d41b3353a",
+    "sha256": "1c80612bdef036b899833d44d007ca40789b013d610208bda1a1d043e43292f8"
+  },
+  "source_digest": "1c80612bdef036b899833d44d007ca40789b013d610208bda1a1d043e43292f8",
+  "sources": {
+    "README.md": {
+      "sha256": "1c80612bdef036b899833d44d007ca40789b013d610208bda1a1d043e43292f8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef fills {V : Type} (r : ℕ) (G H : SimpleGraph V) : Prop :=\n  ∃ x y, x ≠ y ∧ ¬ G.Adj x y ∧\n    (∀ u v, H.Adj u v ↔ G.Adj u v ∨ (u = x ∧ v = y) ∨ (u = y ∧ v = x)) ∧\n    ∃ S : Finset V, S.card = r ∧ x ∈ S ∧ y ∈ S ∧\n      ∀ u ∈ S, ∀ v ∈ S, u ≠ v → H.Adj u v\n\ndef minimalSat {V : Type} [Fintype V] (r : ℕ) (G : SimpleGraph V) : Prop :=\n  Relation.ReflTransGen (fills r) G ⊤ ∧\n    G.edgeSet.ncard = (r-2)*Fintype.card V - Nat.choose (r-1) 2\n\ninductive TripleBuild {n : ℕ} : Set (Fin n) → Set (Sym2 (Fin n)) → Prop\n  | edge (x y : Fin n) (h : x ≠ y) : TripleBuild {x,y} {s(x,y)}\n  | join {A B C : Set (Fin n)} {E F H : Set (Sym2 (Fin n))}\n      (x y z : Fin n) (xy : x ≠ y) (yz : y ≠ z) (zx : z ≠ x)\n      (ab : A ∩ B = {x}) (bc : B ∩ C = {y}) (ca : C ∩ A = {z})\n      (a : TripleBuild A E) (b : TripleBuild B F) (c : TripleBuild C H) :\n      TripleBuild (A ∪ B ∪ C) (E ∪ F ∪ H)\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 3 ≤ n → ∀ G : SimpleGraph (Fin n), minimalSat 4 G →\n    TripleBuild Set.univ G.edgeSet",
+    "state": "preparing",
+    "target_digest": "a6f0d366d556f74da690014b05f9f2269ffd0bd3822cd33eeb9167bfe325b2bb"
+  },
+  "target_id": "proposition"
+}
