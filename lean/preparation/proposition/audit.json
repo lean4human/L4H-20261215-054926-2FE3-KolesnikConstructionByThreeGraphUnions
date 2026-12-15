@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At order three the only admissible graph is the triangle, assembled from its three single edges.",
+      "clause": "triple-build",
+      "conclusion": "The original graph edge set and full vertex set admit the ternary recursive construction from single edges.",
+      "definitions": "The recursion starts from each single edge. The join takes unions of both vertex and edge sets with three exact distinct singleton intersections.",
+      "dependencies": "Kolesnik Definitions 4 and 6 describe intersections and clique process seeds. Lemma 10 and its following paragraph force only ternary joins at minimum excess.",
+      "hypotheses": "The minimal edge count is combined with reachability of the complete graph under four-clique completion.",
+      "nonvacuity": "A triangle supplies an actual minimally percolating input with an empty completion sequence and a nonempty construction.",
+      "quantifiers": "Every order from three upward and every labelled minimally percolating graph is covered on the same fixed vertex set.",
+      "scope_and_credit": "Dubin and Peled cite Brett Kolesnik on page two and the revised publication includes his version two written proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b2dec5c5d13d69e72d7644674c6dd288a188d44e3985bcd3a9bcb1cdefe95b60",
+  "repository": "lean4human/L4H-20261215-054926-2FE3-KolesnikConstructionByThreeGraphUnions",
+  "reviewer_operation": "site-review-47HiD7pnVsbqyq2X9EomkMJlx0J9LvkmGZ3TGWMNWic",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Every order from three upward and every labelled minimally percolating graph is covered on the same fixed vertex set. The original graph edge set and full vertex set admit the ternary recursive construction from single edges. Kolesnik Definitions 4 and 6 describe intersections and clique process seeds. Lemma 10 and its following paragraph force only ternary joins at minimum excess. Dubin and Peled cite Brett Kolesnik on page two and the revised publication includes his version two written proof.",
+  "source_digest": "1c80612bdef036b899833d44d007ca40789b013d610208bda1a1d043e43292f8",
+  "target_id": "proposition"
+}
