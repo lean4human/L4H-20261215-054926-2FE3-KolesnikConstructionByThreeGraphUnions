@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-054926-2FE3-KolesnikConstructionByThreeGraphUnions",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "a6f0d366d556f74da690014b05f9f2269ffd0bd3822cd33eeb9167bfe325b2bb",
+      "source": {
+        "revision": "b6c26e39454e0bff3b3fcdbf15957f9d41b3353a",
+        "path": "README.md",
+        "sha256": "1c80612bdef036b899833d44d007ca40789b013d610208bda1a1d043e43292f8",
+        "authors": [
+          "Brett Kolesnik"
+        ],
+        "locator": "p. 2, Kolesnik construction by three graph unions",
+        "prior_credit": "Dubin and Peled attribute this construction to Brett Kolesnik, reference 22."
+      },
+      "reading": {
+        "en": {
+          "statement": "Every such graph can be built from single edges by repeatedly taking the union of three graphs, each pair meeting at exactly one vertex and the three meeting vertices being distinct.",
+          "title": "Kolesnik construction by three graph unions",
+          "value": "This gives an explicit recursive description in the first case beyond triangles."
+        },
+        "zh": {
+          "statement": "每张这样的图都能从单边图出发反复合并三张图得到。每次合并时每两张图恰交于一点，且三个交点互不相同。",
+          "title": "科列斯尼克的三图合并构造",
+          "value": "这一递归构造描述了三角形之后的首个情形。"
+        }
+      }
+    }
+  }
 }
